@@ -1,10 +1,8 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Container from '../../components/Container';
+import OrbitImages from '../../components/OrbitImages/OrbitImages';
 import './About.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const HIGHLIGHTS = [
   'Creative & Modern Edits',
@@ -13,74 +11,75 @@ const HIGHLIGHTS = [
   'Client-Focused Approach',
 ];
 
+const ORBIT_IMAGES = [
+  'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=75',
+  'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=75',
+  'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&q=75',
+  'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&q=75',
+  'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=75',
+  'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=75',
+];
+
 export default function About() {
   const rootRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: 'top top',
-          end: '+=1600',
-          scrub: 1,
-          pin: '.about-stage',
-          pinSpacing: true,
-          anticipatePin: 1,
-        },
         defaults: { ease: 'power3.out' },
       });
 
       tl.fromTo(
         '.about-eyebrow',
         { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
-        { clipPath: 'inset(0 0% 0 0)', opacity: 1, duration: 0.5 },
+        { clipPath: 'inset(0 0% 0 0)', opacity: 1, duration: 0.55 },
         0
       )
         .fromTo(
           '.about-title',
-          { y: 60, opacity: 0, filter: 'blur(10px)' },
-          { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.9 },
-          0.2
+          { y: 50, opacity: 0, filter: 'blur(10px)' },
+          { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.8 },
+          0.15
         )
         .fromTo(
           '.about-copy',
-          { y: 30, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8 },
-          0.6
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65 },
+          0.4
         )
         .fromTo(
           '.about-cta',
-          { y: 20, opacity: 0, scale: 0.95 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.6)' },
-          0.9
+          { y: 18, opacity: 0, scale: 0.95 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.6)' },
+          0.6
         )
         .fromTo(
           '.about-highlight',
-          { x: 40, opacity: 0 },
-          { x: 0, opacity: 1, stagger: 0.15, duration: 0.55 },
-          1.0
+          { x: 30, opacity: 0 },
+          { x: 0, opacity: 1, stagger: 0.1, duration: 0.5 },
+          0.7
         )
         .fromTo(
-          '.about-crystal',
-          { scale: 0.6, rotate: -12, opacity: 0 },
-          { scale: 1, rotate: 0, opacity: 1, duration: 1.1, ease: 'back.out(1.3)' },
-          0.9
+          '.about-orbit-wrap',
+          { scale: 0.86, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.95, ease: 'power3.out' },
+          0.3
         )
         .fromTo(
-          '.about-filmstrip',
-          { y: 80, opacity: 0, rotate: -3 },
-          { y: 0, opacity: 1, rotate: 0, duration: 1.0 },
-          1.1
+          '.about-orbit-center',
+          { scale: 0.5, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.6)' },
+          0.8
         );
 
-      gsap.to('.about-crystal', {
-        y: '+=10',
-        rotate: 3,
-        duration: 4,
+      // Ambient breath on center badge
+      gsap.to('.about-orbit-center', {
+        y: -8,
+        duration: 3.2,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
+        delay: 1.6,
       });
     }, rootRef);
 
@@ -109,9 +108,7 @@ export default function About() {
             <a href="#contact" className="about-cta">
               Know More About Me <span aria-hidden="true">↗</span>
             </a>
-          </div>
 
-          <div className="about-right">
             <ul className="about-highlights">
               {HIGHLIGHTS.map((item) => (
                 <li key={item} className="about-highlight">
@@ -120,27 +117,40 @@ export default function About() {
                 </li>
               ))}
             </ul>
+          </div>
 
-            <div className="about-crystal" aria-hidden="true">
-              <span className="about-crystal-core" />
+          <div className="about-right">
+            <div className="about-orbit-wrap">
+                            <OrbitImages
+                images={ORBIT_IMAGES}
+                shape="ellipse"
+                radiusX={520}
+                radiusY={210}
+                rotation={-8}
+                duration={26}
+                itemSize={130}
+                itemRadius={20}
+                depth={0.72}
+                shadow={0.6}
+                hoverScale={1.14}
+                hoverSpeed={0.25}
+                showPath
+                pathColor="rgba(244, 160, 42, 0.5)"
+                pathWidth={2}
+                pathDash={6}
+                easing="linear"
+                intro
+                centerContent={
+                  <div className="about-orbit-center">
+                    <span className="about-orbit-kicker">SHOWREEL</span>
+                    <span className="about-orbit-title">VK</span>
+                    <span className="about-orbit-sub">CREATIVE CUTS</span>
+                  </div>
+                }
+              />
             </div>
           </div>
         </Container>
-
-        <div className="about-filmstrip" aria-hidden="true">
-          {[
-            'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=60',
-            'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=60',
-            'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&q=60',
-            'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&q=60',
-            'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=60',
-          ].map((src, i) => (
-            <div className="film-frame" key={src}>
-              <img src={src} alt="" loading="lazy" />
-              <span>0{i + 1}</span>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

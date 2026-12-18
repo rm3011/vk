@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import './Hero.css';
-import vkImg from '../../assets/vk.jpeg';
+import vkImg from '../../assets/vk.png';
 
 const TRACK_CLIPS = [
   {

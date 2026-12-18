@@ -1,31 +1,20 @@
-
 :root {
   color-scheme: dark;
 
-  /* Background */
   --bg-primary: #08040B;
   --bg-secondary: #110713;
   --bg-card: #170B19;
 
-  /* Brand palette */
-  --burgundy: #7D1443;
-  --magenta: #A01F9B;
-  --pink: #F487E2;
-  --purple: #D448CA;
   --orange: #F4A02A;
   --yellow: #FAE320;
-  --coral: #F38AA0;
+  --pink: #F487E2;
+  --magenta: #A01F9B;
+  --purple: #D448CA;
 
-  /* Typography */
   --text-primary: #FCDFC6;
   --text-secondary: #BFA9BC;
   --text-muted: #806B80;
 
-  /* Glass */
-  --glass-bg: rgba(20, 9, 24, 0.58);
-  --glass-border: rgba(244, 135, 226, 0.20);
-
-  /* Gradients */
   --gradient-neon: linear-gradient(
     110deg,
     #A01F9B,
@@ -35,19 +24,13 @@
     #FAE320
   );
 
-  /* Typography */
-  --font-primary: 'Inter', sans-serif;
-  --font-display: 'Space Grotesk', sans-serif;
-
-  /* Layout */
   --container-width: 1240px;
   --container-padding: 5%;
 
-  /* Effects */
   --transition-fast: 0.2s ease;
   --transition-normal: 0.3s ease;
 
   --shadow-neon:
-    0 0 20px rgba(212, 72, 202, 0.18),
-    0 0 50px rgba(244, 160, 42, 0.08);
+    0 0 20px rgba(244, 160, 42, 0.20),
+    0 0 50px rgba(244, 160, 42, 0.10);
 }

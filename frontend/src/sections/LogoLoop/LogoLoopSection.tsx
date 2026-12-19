@@ -2,86 +2,32 @@ import LogoLoop from '../../components/LogoLoop';
 import type { LogoItem } from '../../components/LogoLoop';
 import './LogoLoopSection.css';
 
+const SIZE = 88;
+
 const TOOL_LOGOS: LogoItem[] = [
   {
-    node: (
-      <>
-        <span className="tool-badge">Pr</span>
-        <span className="tool-name">Premiere Pro</span>
-      </>
-    ),
-    title: 'Adobe Premiere Pro',
+    src: 'https://cdn.simpleicons.org/adobepremierepro/FCDFC6',
+    alt: 'Pr',
+    title: 'Premiere Pro',
     hoverColor: '#9999FF',
   },
   {
-    node: (
-      <>
-        <span className="tool-badge tool-badge--purple">Ae</span>
-        <span className="tool-name">After Effects</span>
-      </>
-    ),
-    title: 'Adobe After Effects',
-    hoverColor: '#D4A0FF',
-  },
-  {
-    node: (
-      <>
-        <span className="tool-badge tool-badge--gold">DR</span>
-        <span className="tool-name">DaVinci Resolve</span>
-      </>
-    ),
+    src: 'https://cdn.simpleicons.org/davinciresolve/FCDFC6',
+    alt: 'DaVinci Resolve',
     title: 'DaVinci Resolve',
     hoverColor: '#F4A02A',
   },
   {
-    node: (
-      <>
-        <span className="tool-badge tool-badge--purple">C4D</span>
-        <span className="tool-name">Cinema 4D</span>
-      </>
-    ),
-    title: 'Maxon Cinema 4D',
-    hoverColor: '#61dafb',
+    src: 'https://cdn.simpleicons.org/adobeaftereffects/FCDFC6',
+    alt: 'Ae',
+    title: 'After Effects',
+    hoverColor: '#D4A0FF',
   },
   {
-    node: (
-      <>
-        <span className="tool-badge tool-badge--gold">Bl</span>
-        <span className="tool-name">Blender</span>
-      </>
-    ),
-    title: 'Blender',
-    hoverColor: '#F4A02A',
-  },
-  {
-    node: (
-      <>
-        <span className="tool-badge tool-badge--purple">FC</span>
-        <span className="tool-name">Final Cut Pro</span>
-      </>
-    ),
-    title: 'Final Cut Pro',
-    hoverColor: '#F487E2',
-  },
-  {
-    node: (
-      <>
-        <span className="tool-badge tool-badge--gold">Au</span>
-        <span className="tool-name">Audition</span>
-      </>
-    ),
-    title: 'Adobe Audition',
-    hoverColor: '#00E4BB',
-  },
-  {
-    node: (
-      <>
-        <span className="tool-badge tool-badge--purple">CC</span>
-        <span className="tool-name">CapCut</span>
-      </>
-    ),
-    title: 'CapCut',
-    hoverColor: '#FAE320',
+    src: 'https://cdn.simpleicons.org/figma/FCDFC6',
+    alt: 'Figma',
+    title: 'Figma',
+    hoverColor: '#F24E1E',
   },
 ];
 
@@ -91,31 +37,21 @@ export default function LogoLoopSection() {
       <div className="tools-glow tools-glow-gold" aria-hidden="true" />
       <div className="tools-glow tools-glow-purple" aria-hidden="true" />
 
-      <div className="tools-header">
-        <p className="tools-eyebrow">TOOLKIT</p>
-        <h2 className="tools-title">
-          EDITING <span>ARSENAL</span>
-        </h2>
-        <p className="tools-sub">
-          Software and motion tools I use to cut, grade, animate, and deliver
-          every frame.
-        </p>
-      </div>
-
       <div className="tools-marquee">
         <LogoLoop
           logos={TOOL_LOGOS}
-          speed={85}
+          speed={62}
           direction="left"
-          logoHeight={44}
-          gap={22}
-          hoverSpeed={0.15}
+          logoHeight={SIZE}
+          gap={128}
+          hoverSpeed={0.1}
           fadeOut
-          fadeOutWidth={0.12}
+          fadeOutWidth={0.1}
           scaleOnHover
-          scrollBoost={0.4}
+          scrollBoost={0.32}
           draggable
-          labels="inline"
+          muted={0.3}
+          labels="none"
           ariaLabel="Editing software and motion graphics tools"
           className="logoloop--tools"
         />

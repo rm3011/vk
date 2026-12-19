@@ -6,12 +6,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import type {
-  CSSProperties,
-  Key,
-  ReactNode,
-  MutableRefObject,
-} from 'react';
+import type { CSSProperties, Key, ReactNode, MutableRefObject } from 'react';
 import './LogoLoop.css';
 
 const useIsomorphicLayoutEffect =
@@ -75,17 +70,7 @@ const rotationMatrix = (degX: number, degY: number) => {
   const sa = Math.sin(a);
   const cb = Math.cos(b);
   const sb = Math.sin(b);
-  return [
-    cb,
-    0,
-    sb,
-    sa * sb,
-    ca,
-    -sa * cb,
-    -ca * sb,
-    sa,
-    ca * cb,
-  ];
+  return [cb, 0, sb, sa * sb, ca, -sa * cb, -ca * sb, sa, ca * cb];
 };
 
 const unproject = (
@@ -112,20 +97,19 @@ const project = (m: number[], depth: number, px: number, py: number) => {
   return [(m[0] * px + m[1] * py) * k, (m[3] * px + m[4] * py) * k];
 };
 
-export type LogoItem =
-  | {
-      node?: ReactNode;
-      src?: string;
-      srcSet?: string;
-      sizes?: string;
-      width?: number;
-      height?: number;
-      alt?: string;
-      title?: string;
-      href?: string;
-      hoverColor?: string;
-      ariaLabel?: string;
-    };
+export type LogoItem = {
+  node?: ReactNode;
+  src?: string;
+  srcSet?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
+  alt?: string;
+  title?: string;
+  href?: string;
+  hoverColor?: string;
+  ariaLabel?: string;
+};
 
 export interface LogoLoopProps {
   logos: LogoItem[];
@@ -217,7 +201,7 @@ const createEngine = (
     crossMax: 0,
     sizeMax: 0,
     tipMax: 0,
-    geo: null as Record<string, unknown> | null,
+    geo: null as Record<string, any> | null,
     layout: { copies: 2, primary: 0 },
     hovered: false,
     focused: false,
@@ -351,7 +335,8 @@ const createEngine = (
       const R = Math.max(40, L * 0.43 - w * 0.2);
       const k = Math.max(1, Math.round((2 * Math.PI * R) / P));
       const alpha =
-        Math.sign(bend) * Math.atan2(Math.abs(bend) * Math.max(hc * 2, R * 0.36), R);
+        Math.sign(bend) *
+        Math.atan2(Math.abs(bend) * Math.max(hc * 2, R * 0.36), R);
       const depth = R * 5;
       const pf = depth / (depth - R * Math.cos(alpha));
       const pb = depth / (depth + R * Math.cos(alpha));
@@ -511,7 +496,7 @@ const createEngine = (
   };
 
   const pointerU = (): number | null => {
-    const geo = st.geo as any;
+    const geo = st.geo;
     if (!st.pointer || !geo) return null;
     const cfg = config.current;
     let sx = st.pointer[0] - st.box[0] / 2;
@@ -532,7 +517,7 @@ const createEngine = (
 
   const snapTarget = (from: number, dir: number) => {
     const P = st.period;
-    const base = st.length / 2 + ((st.geo as any)?.lead ?? 0);
+    const base = st.length / 2 + (st.geo?.lead ?? 0);
     let best: number | null = null;
     for (const c of st.snaps) {
       const s = c - base;
@@ -548,7 +533,7 @@ const createEngine = (
 
   const nearestSnap = (value: number) => {
     const P = st.period;
-    const base = st.length / 2 + ((st.geo as any)?.lead ?? 0);
+    const base = st.length / 2 + (st.geo?.lead ?? 0);
     let best = value;
     let dist = Infinity;
     for (const c of st.snaps) {
@@ -587,7 +572,7 @@ const createEngine = (
 
   const render = (now: number) => {
     const cfg = config.current;
-    const geo = st.geo as any;
+    const geo = st.geo;
     if (!geo) return;
     const L = st.length;
     const half = L / 2;
@@ -883,7 +868,7 @@ const createEngine = (
   };
 
   const dragScale = () => {
-    const geo = st.geo as any;
+    const geo = st.geo;
     if (!geo) return 1;
     if (geo.mode === 'orbit') return geo.C / (2 * Math.PI * geo.R * geo.pf);
     const pu = pointerU();
@@ -1022,9 +1007,9 @@ const createEngine = (
     const it = st.items.find((item) => item.el.contains(target as Node));
     if (it && st.geo) {
       const u =
-        -st.offset + (st.geo as any).lead + it.center - st.length / 2;
+        -st.offset - st.geo.lead + it.center - st.length / 2;
       const comfortable =
-        (st.geo as any).mode === 'orbit'
+        st.geo.mode === 'orbit'
           ? 1
           : Math.max(0, st.length / 2 - it.size);
       if (Math.abs(u) > comfortable) {
